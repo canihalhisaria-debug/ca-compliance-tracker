@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Client Compliance Dashboard</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <h1>Client Compliance Dashboard</h1>
+        <p>Track GST, ITR, TDS, and ROC filings with reminders.</p>
+      </div>
+      <div class="header-actions">
+        <button id="addClientBtn" class="btn btn-primary">+ Add Client</button>
+        <button id="exportBtn" class="btn">Export CSV</button>
+        <button id="logoutBtn" class="btn">Logout</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="controls">
+        <div class="search-group">
+          <label for="searchInput">Search clients</label>
+          <input id="searchInput" type="text" placeholder="Name, GSTIN, email" />
+        </div>
+        <div class="filter-group">
+          <label for="statusFilter">Filter by compliance status</label>
+          <select id="statusFilter">
+            <option value="">All</option>
+            <option value="Pending">Pending</option>
+            <option value="Completed">Completed</option>
+            <option value="Overdue">Overdue</option>
+            <option value="Not Applicable">Not Applicable</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="staffFilter">Filter by assigned staff</label>
+          <input id="staffFilter" type="text" placeholder="admin or staff1" />
+        </div>
+      </section>
+
+      <section class="summary-grid" id="summaryGrid"></section>
+
+      <section class="table-section">
+        <div class="table-wrapper">
+          <table id="complianceTable">
+            <thead>
+              <tr>
+                <th>Client</th>
+                <th>Contact</th>
+                <th>Staff</th>
+                <th>GST</th>
+                <th>ITR</th>
+                <th>TDS</th>
+                <th>ROC</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="reminder-panel">
+        <h2>Reminder Dashboard</h2>
+        <div class="reminder-columns" id="reminderColumns"></div>
+      </section>
+    </main>
+
+    <dialog id="clientDialog">
+      <form id="clientForm" class="form-grid form-wide" method="dialog">
+        <h3 id="dialogTitle">Add Client</h3>
+        <input type="hidden" id="clientId" />
+        <label>Client Name <input id="client_name" required /></label>
+        <label>Trade Name <input id="trade_name" /></label>
+        <label>GSTIN <input id="gstin" /></label>
+        <label>PAN <input id="pan" /></label>
+        <label>Mobile <input id="mobile" /></label>
+        <label>Email <input id="email" type="email" /></label>
+        <label>Client Type <input id="client_type" /></label>
+        <label>Assigned Staff <input id="assigned_staff" /></label>
+        <label class="full-row">Notes <textarea id="notes" rows="2"></textarea></label>
+        <label>Active
+          <select id="is_active"><option value="true">Active</option><option value="false">Inactive</option></select>
+        </label>
+
+        <h4 class="full-row">Compliance Details</h4>
+        <div id="complianceFields" class="full-row"></div>
+
+        <div class="dialog-actions full-row">
+          <button type="button" id="cancelDialog" class="btn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Client</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
